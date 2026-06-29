@@ -1,0 +1,15 @@
+Vendor: UNAPPROVED VENDOR — QuickFix IT Services
+Invoice #: INV-2026-3309
+Date: 2026-04-10
+PO Reference: PO-3309
+Payment terms: Net 30
+Tax ID: N/A
+
+Line items:
+- Emergency server repair — $3,200.00
+
+Subtotal: $3,200.00
+Tax: $0.00
+Total: $3,200.00
+
+Notes: After-hours incident response. Vendor not yet in registry.

@@ -1,0 +1,15 @@
+Vendor: BrightDesk Furniture
+Invoice #: INV-2026-2201
+Date: 2026-04-02
+Payment terms: Net 30
+Tax ID: US-88-4455661
+
+Line items:
+- Standing desk (4 units) — $2,400.00
+- Ergonomic chairs (4 units) — $1,600.00
+
+Subtotal: $4,000.00
+Tax: $800.00
+Total: $4,800.00
+
+Notes: Office fit-out phase 2. PO reference pending from procurement.

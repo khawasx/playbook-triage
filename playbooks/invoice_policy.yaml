@@ -1,0 +1,57 @@
+name: invoice_anomaly_policy
+domain: accounts_payable
+document_types:
+  - vendor_invoice
+rules:
+  - id: INV-001
+    title: Purchase order required
+    expected: Every invoice must reference an approved purchase order in format PO-####.
+    escalate_when: Invoice lacks a valid PO number or PO is missing entirely.
+    severity: red
+    suggested_fix: Return invoice to vendor and request a valid PO reference before payment.
+    matchers:
+      pattern: "PO-\\d{4}"
+
+  - id: INV-002
+    title: Vendor on approved list
+    expected: Vendor name must match an approved vendor in the finance registry.
+    escalate_when: Vendor is unknown or marked as unapproved.
+    severity: red
+    suggested_fix: Route to procurement for vendor onboarding before processing payment.
+    matchers:
+      must_not_contain:
+        - "UNAPPROVED VENDOR"
+        - "UNKNOWN VENDOR"
+
+  - id: INV-003
+    title: Payment terms standard
+    expected: Standard payment terms are Net 30 unless a pre-approved exception exists.
+    escalate_when: Invoice requests Net 7, Net 90, or immediate payment without exception code.
+    severity: amber
+    suggested_fix: Confirm exception code with finance manager or renegotiate terms to Net 30.
+    matchers:
+      must_not_contain:
+        - "Net 7"
+        - "Net 90"
+        - "Due on receipt"
+        - "Immediate payment"
+
+  - id: INV-004
+    title: Line item detail
+    expected: Invoice includes itemised line items with quantity and unit price.
+    escalate_when: Invoice is a lump sum with no line-item breakdown.
+    severity: amber
+    suggested_fix: Request itemised invoice from vendor for audit trail.
+    matchers:
+      must_contain:
+        - "Line items"
+
+  - id: INV-005
+    title: Tax identifier present
+    expected: Vendor tax ID (VAT/GST/EIN) must be present for amounts over $1,000.
+    severity: red
+    suggested_fix: Request vendor tax documentation before payment release.
+    escalate_when: Total exceeds $1,000 and no tax identifier is listed.
+    matchers:
+      must_contain:
+        - "Tax ID"

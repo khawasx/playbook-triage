@@ -1,0 +1,28 @@
+documents:
+  invoice-clean-01.txt:
+    expected_verdict: green
+    required_flags: []
+    forbidden_flags: [INV-001, INV-002, INV-003, INV-004, INV-005]
+
+  invoice-missing-po.txt:
+    expected_verdict: red
+    required_flags:
+      - rule_id: INV-001
+        severity: red
+    forbidden_flags: []
+
+  invoice-unapproved-vendor.txt:
+    expected_verdict: red
+    required_flags:
+      - rule_id: INV-002
+        severity: red
+      - rule_id: INV-005
+        severity: red
+    forbidden_flags: []
+
+  invoice-nonstandard-terms.txt:
+    expected_verdict: amber
+    required_flags:
+      - rule_id: INV-003
+        severity: amber
+    forbidden_flags: [INV-001, INV-002]

@@ -1,0 +1,15 @@
+Vendor: CloudHost Pro
+Invoice #: INV-2026-4410
+Date: 2026-04-18
+PO Reference: PO-4410
+Payment terms: Due on receipt
+Tax ID: US-99-1122334
+
+Line items:
+- Annual hosting renewal — $12,500.00
+
+Subtotal: $12,500.00
+Tax: $0.00
+Total: $12,500.00
+
+Notes: Renewal due immediately to avoid service interruption.

@@ -1,0 +1,16 @@
+Vendor: Acme Supplies Ltd
+Invoice #: INV-2026-1042
+Date: 2026-03-15
+PO Reference: PO-1042
+Payment terms: Net 30
+Tax ID: GB123456789
+
+Line items:
+- Office paper (10 reams) — $45.00
+- Printer toner (2 units) — $120.00
+
+Subtotal: $165.00
+Tax: $33.00
+Total: $198.00
+
+Notes: Standard monthly stationery order.
